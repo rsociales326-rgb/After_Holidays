@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaking Activity: Catching Up After the Holidays</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070B14',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            amberaccent: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              100: '#FEF3C7',
+              50: '#FFFBEB',
+            },
+            ivory: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .focus-blur {
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+    }
+    .notes-area {
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amberaccent-500 selection:text-white">
+
+  <!-- Top Executive Bar -->
+  <header class="bg-navy-900 text-white border-b border-navy-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-amberaccent-500 text-white text-[11px] font-bold uppercase tracking-wider">
+            Speaking Activity
+          </span>
+          <span id="headerLevelBadge" class="px-2 py-0.5 rounded-full bg-navy-800 border border-navy-700 text-amberaccent-400 text-[11px] font-semibold">
+            Intermediate (B1–B2)
+          </span>
+          <span class="text-xs text-slate-400">English Coaching • Teacher Verónica Hermida</span>
+        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+          Catching Up After the Holidays
+        </h1>
+        <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5">
+          Prepare a short update about your holiday break. Then share it with your teacher and classmates.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Worksheet Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Level Selector Bar -->
+    <section class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-navy-900 block">Select Student Level</span>
+        <span class="text-xs text-slate-500">Adapts instructions, questions, word banks, and phrase starters automatically.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="setLevel('basic')" id="btn-basic" class="level-btn px-3.5 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-navy-800 hover:bg-ivory-100 transition">
+          Basic <span class="opacity-70 font-normal">(A1–A2)</span>
+        </button>
+        <button type="button" onclick="setLevel('intermediate')" id="btn-intermediate" class="level-btn px-3.5 py-2 rounded-xl border border-navy-900 bg-navy-900 text-xs font-semibold text-white transition">
+          Intermediate <span class="text-amberaccent-400 font-normal">(B1–B2)</span>
+        </button>
+        <button type="button" onclick="setLevel('advanced')" id="btn-advanced" class="level-btn px-3.5 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-navy-800 hover:bg-ivory-100 transition">
+          Advanced <span class="opacity-70 font-normal">(C1–C2)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3-Step Visual Guide Banner -->
+    <section class="bg-navy-900 text-white rounded-2xl p-4 sm:p-5 shadow-2xs">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="px-2 py-0.5 rounded bg-amberaccent-500 text-white text-[10px] font-bold uppercase tracking-wider">How it works</span>
+        <h2 id="guideHeading" class="text-xs sm:text-sm font-semibold text-slate-200">3 simple steps for this activity</h2>
+      </div>
+      <div id="stepsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Control Bar: Writing Mode & Hide Notes Toggle -->
+    <section class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-2xs space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Mode Selector -->
+        <div class="space-y-2">
+          <span id="modeTitle" class="text-xs font-bold uppercase tracking-wider text-navy-900 block">How do you want to write your notes?</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="prepMode" value="sentences" onchange="setPrepMode('sentences')" class="sr-only peer">
+              <div class="px-4 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-navy-800 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 transition flex items-center gap-2">
+                <span id="modeSentencesLabel">Full sentences</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="prepMode" value="keywords" checked onchange="setPrepMode('keywords')" class="sr-only peer">
+              <div class="px-4 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-navy-800 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 transition flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amberaccent-400"></span>
+                <span id="modeKeywordsLabel">Keywords only</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Round 3 Focus Mode Toggle -->
+        <div class="pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-ivory-200 lg:pl-5 flex items-center justify-between lg:justify-end gap-3">
+          <div>
+            <p class="text-xs font-bold text-navy-900">Hide my notes (Round 3)</p>
+            <p id="hideNotesHint" class="text-[11px] text-slate-500">Practice speaking without reading</p>
+          </div>
+          <button id="focusModeBtn" onclick="toggleFocusMode()" role="switch" aria-checked="false" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-200 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-amberaccent-500 focus:ring-offset-2">
+            <span id="focusModeKnob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Mode Explanation Box -->
+      <div id="modeExplanation" class="rounded-xl bg-ivory-50 border border-ivory-200 p-3.5 text-xs text-slate-700 leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Collapsible Helpful Phrases -->
+    <details class="bg-white rounded-2xl border border-ivory-200 shadow-2xs group">
+      <summary class="px-5 py-3.5 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-semibold text-navy-900 hover:bg-ivory-50/70 rounded-2xl transition">
+        <div class="flex items-center gap-2">
+          <span id="supportBadge" class="px-2 py-0.5 rounded bg-amberaccent-100 text-amberaccent-600 text-[11px] font-bold">B1–B2 Support</span>
+          <span>Helpful Phrases (adapted to your selected level)</span>
+        </div>
+        <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </summary>
+      <div id="helpfulPhrasesGrid" class="px-5 pb-4 pt-2 border-t border-ivory-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </details>
+
+    <!-- Focus Mode Banner -->
+    <div id="focusBanner" class="hidden bg-amberaccent-50 border border-amberaccent-400/50 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-navy-900">
+        <span class="px-2 py-0.5 rounded bg-amberaccent-500 text-white text-xs font-bold">Round 3 Active</span>
+        <span>Your notes are hidden. Follow the 4 headings and speak naturally!</span>
+      </div>
+      <button onclick="toggleFocusMode()" class="text-xs font-bold text-amberaccent-600 hover:underline shrink-0">
+        Show notes
+      </button>
+    </div>
+
+    <!-- Step-by-Step Mini-Presentation Structure -->
+    <div class="space-y-5">
+
+      <!-- OPENING CARD -->
+      <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold uppercase tracking-wider">Opening</span>
+            <h2 id="openingTitle" class="font-bold text-navy-900 text-base">Start your update</h2>
+          </div>
+          <span id="clickHintText" class="text-xs text-slate-400">Tap a button to add it</span>
+        </div>
+
+        <div id="wordbank-openingInput" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+        <div id="starters-openingInput" class="flex flex-wrap gap-2 mb-3"></div>
+
+        <div class="notes-wrapper">
+          <textarea id="openingInput" rows="2" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+          <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+            💡 Tip: In <em>Keywords only</em> mode, try using short words instead of long sentences.
+          </p>
+        </div>
+      </article>
+
+      <!-- 4 MAIN SECTIONS GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- 1. Holiday highlights -->
+        <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberaccent-600">01 • Overview</span>
+              <span class="text-[11px] text-slate-400">Activities</span>
+            </div>
+            <h3 id="title-sec1" class="font-bold text-navy-900 text-lg">1. Holiday highlights</h3>
+            <p id="question-sec1" class="text-xs sm:text-sm text-slate-600 mt-1 mb-2"></p>
+            <div id="wordbank-sec1Input" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+            <div id="starters-sec1Input" class="flex flex-wrap gap-1.5 mb-3"></div>
+          </div>
+
+          <div class="notes-wrapper">
+            <textarea id="sec1Input" rows="3" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+            <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+              💡 Tip: Short keywords help you speak naturally without reading.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Who, where & traditions -->
+        <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberaccent-600">02 • Moments</span>
+              <span class="text-[11px] text-slate-400">People & Places</span>
+            </div>
+            <h3 id="title-sec2" class="font-bold text-navy-900 text-lg">2. Who, where & traditions</h3>
+            <p id="question-sec2" class="text-xs sm:text-sm text-slate-600 mt-1 mb-2"></p>
+            <div id="wordbank-sec2Input" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+            <div id="starters-sec2Input" class="flex flex-wrap gap-1.5 mb-3"></div>
+          </div>
+
+          <div class="notes-wrapper">
+            <textarea id="sec2Input" rows="3" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+            <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+              💡 Tip: Short keywords help you speak naturally without reading.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. A memorable moment -->
+        <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberaccent-600">03 • Details</span>
+              <span class="text-[11px] text-slate-400">Highlight</span>
+            </div>
+            <h3 id="title-sec3" class="font-bold text-navy-900 text-lg">3. A memorable moment</h3>
+            <p id="question-sec3" class="text-xs sm:text-sm text-slate-600 mt-1 mb-2"></p>
+            <div id="wordbank-sec3Input" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+            <div id="starters-sec3Input" class="flex flex-wrap gap-1.5 mb-3"></div>
+          </div>
+
+          <div class="notes-wrapper">
+            <textarea id="sec3Input" rows="3" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+            <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+              💡 Tip: Short keywords help you speak naturally without reading.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Back to routine & goals -->
+        <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-amberaccent-600">04 • Next Steps</span>
+              <span class="text-[11px] text-slate-400">Looking Ahead</span>
+            </div>
+            <h3 id="title-sec4" class="font-bold text-navy-900 text-lg">4. Back to routine & goals</h3>
+            <p id="question-sec4" class="text-xs sm:text-sm text-slate-600 mt-1 mb-2"></p>
+            <div id="wordbank-sec4Input" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+            <div id="starters-sec4Input" class="flex flex-wrap gap-1.5 mb-3"></div>
+          </div>
+
+          <div class="notes-wrapper">
+            <textarea id="sec4Input" rows="3" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+            <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+              💡 Tip: Short keywords help you speak naturally without reading.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CLOSING CARD -->
+      <article class="bg-white rounded-2xl border border-ivory-200 p-5 sm:p-6 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amberaccent-400 text-xs font-bold uppercase tracking-wider">Closing</span>
+            <h2 id="closingTitle" class="font-bold text-navy-900 text-base">Finish your update</h2>
+          </div>
+          <span id="closingHint" class="text-xs text-slate-400">End with one final sentence</span>
+        </div>
+
+        <div id="wordbank-closingInput" class="flex flex-wrap items-center gap-1.5 mb-2.5"></div>
+        <div id="starters-closingInput" class="flex flex-wrap gap-2 mb-3"></div>
+
+        <div class="notes-wrapper">
+          <textarea id="closingInput" rows="2" oninput="checkKeywordLength(this)" class="notes-area w-full rounded-xl border border-ivory-200 bg-ivory-50/60 focus:bg-white focus:border-amberaccent-500 focus:ring-2 focus:ring-amberaccent-500/20 p-3 text-sm text-navy-900 placeholder:text-slate-400 outline-none"></textarea>
+          <p class="keyword-warning hidden text-[11px] text-amberaccent-600 font-medium mt-1">
+            💡 Tip: In <em>Keywords only</em> mode, try using short words instead of long sentences.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Action Toolbar -->
+    <section class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+      <button type="button" onclick="clearAllNotes()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-ivory-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs font-semibold transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        Clear all
+      </button>
+
+      <button type="button" onclick="copyNotes()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+        <svg class="w-4 h-4 text-amberaccent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+        </svg>
+        Copy my notes
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Motivational Executive Footer -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-navy-800 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <blockquote class="font-serif italic text-base sm:text-lg text-white">
+        “You don't have to be a perfect speaker. You just need to make your message clear.”
+      </blockquote>
+      <span class="text-xs text-amberaccent-400 font-medium shrink-0">
+        Teacher Verónica Hermida
+      </span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2.5 border border-navy-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <script>
+    // Level-specific data configuration
+    const levelData = {
+      basic: {
+        badge: 'Basic (A1–A2)',
+        supportBadge: 'A1–A2 Support',
+        subtitle: 'Tell your teacher and classmates about your holidays. Use the simple boxes below.',
+        steps: [
+          { num: '1', title: 'Write', desc: 'Answer the questions in each box. Tap the word bank or phrase buttons for help.' },
+          { num: '2', title: 'Speak', desc: 'Tell your teacher and classmates about your holidays using your notes.' },
+          { num: '3', title: 'Try again', desc: 'Turn on "Hide my notes" and speak without reading!' }
+        ],
+        modeTitle: 'Choose how to write:',
+        modeSentencesLabel: 'Full sentences',
+        modeKeywordsLabel: '2–3 words only',
+        modeExplanations: {
+          sentences: '<strong>Full sentences:</strong> Write complete sentences in each box. <em>Example:</em> “I went to the beach with my family.” Then read and tell your teacher and classmates.',
+          keywords: '<strong>2–3 words only:</strong> Write just a few words to remember your idea. <em>Example:</em> “beach / family”. Then speak using full sentences.'
+        },
+        hideNotesHint: 'Speak without reading your text',
+        phrases: [
+          { title: 'Time words', lines: ['“Last week / Last month...”', '“Then...” / “After that...”'] },
+          { title: 'Feelings', lines: ['“It was fun / relaxing.”', '“I was very happy.”'] },
+          { title: 'Simple verbs', lines: ['“I went to...” / “I visited...”', '“I ate...” / “I rested.”'] },
+          { title: 'To think', lines: ['“Let me see...”', '“Wait a second...”'] }
+        ],
+        titles: {
+          opening: 'Start your update',
+          sec1: '1. What did you do?',
+          sec2: '2. Who and where?',
+          sec3: '3. Favorite moment',
+          sec4: '4. Coming back',
+          closing: 'Finish your update'
+        },
+        questions: {
+          sec1: 'What did you do during the holidays?',
+          sec2: 'Who were you with? Where did you go?',
+          sec3: 'What was your favorite day or food?',
+          sec4: 'How do you feel about coming back?'
+        },
+        starters: {
+          openingInput: ['My holidays were ', 'I had a '],
+          sec1Input: ['I stayed home and ', 'I went to ', 'I rested and '],
+          sec2Input: ['I was with ', 'We ate '],
+          sec3Input: ['My favorite part was ', 'I really liked '],
+          sec4Input: ['Now, I want to ', 'I am going to '],
+          closingInput: ['It was a good break.', 'I am happy to be back!']
+        },
+        wordBank: {
+          openingInput: ['great', 'fun', 'relaxing', 'quiet', 'busy'],
+          sec1Input: ['beach', 'home', 'movies', 'travel', 'sleep'],
+          sec2Input: ['family', 'friends', 'dinner', 'grandma', 'party'],
+          sec3Input: ['food', 'sunny', 'music', 'gift', 'game'],
+          sec4Input: ['study', 'work', 'gym', 'rest', 'travel'],
+          closingInput: ['happy', 'ready', 'good', 'excited', 'back']
+        },
+        keywords: {
+          openingInput: 'Write 2–3 words: great / family / rest',
+          sec1Input: 'Write 2–3 words: beach / movies / sleep',
+          sec2Input: 'Write 2–3 words: parents / grandma / dinner',
+          sec3Input: 'Write 2–3 words: good food / sunny day',
+          sec4Input: 'Write 2–3 words: study English / gym',
+          closingInput: 'Write 2–3 words: happy / ready'
+        },
+        sentences: {
+          openingInput: 'Example: My holidays were very relaxing and fun.',
+          sec1Input: 'Example: I went to the beach and I slept late.',
+          sec2Input: 'Example: I was with my family at home.',
+          sec3Input: 'Example: My favorite part was eating special food.',
+          sec4Input: 'Example: Now, I want to study more English.',
+          closingInput: 'Example: It was a good break and I am happy to be back!'
+        }
+      },
+      intermediate: {
+        badge: 'Intermediate (B1–B2)',
+        supportBadge: 'B1–B2 Support',
+        subtitle: 'Prepare a short update about your holiday break. Then share it with your teacher and classmates.',
+        steps: [
+          { num: '1', title: 'Prepare your notes', desc: 'Use the 4 boxes below. Click the word bank or phrase buttons if you want a starter.' },
+          { num: '2', title: 'Present', desc: 'Explain your notes to your teacher and classmates in your own words.' },
+          { num: '3', title: 'Round 3 Challenge', desc: 'Toggle "Hide my notes" to blur the text and speak naturally!' }
+        ],
+        modeTitle: 'How do you want to write your notes?',
+        modeSentencesLabel: 'Full sentences',
+        modeKeywordsLabel: 'Keywords only',
+        modeExplanations: {
+          sentences: '<strong>Full sentences:</strong> Write complete ideas to organize your thoughts before speaking. Great for a warm-up or first try.',
+          keywords: '<strong>Keywords only:</strong> Write short memory cues instead of a full script. When you speak, connect the keywords naturally into sentences.'
+        },
+        hideNotesHint: 'Practice speaking without reading',
+        phrases: [
+          { title: 'To explain', lines: ['“What I mean is...”', '“Let me explain...”'] },
+          { title: 'To give examples', lines: ['“For example...”', '“Such as...” / “Like...”'] },
+          { title: 'To buy time', lines: ['“Let me think for a second...”', '“That’s a good question.”'] },
+          { title: 'To connect ideas', lines: ['“Besides that...”', '“The best part was...”'] }
+        ],
+        titles: {
+          opening: 'Start your holiday update',
+          sec1: '1. Holiday highlights',
+          sec2: '2. Who, where & traditions',
+          sec3: '3. A memorable moment',
+          sec4: '4. Back to routine & goals',
+          closing: 'Finish your update'
+        },
+        questions: {
+          sec1: 'What were the main highlights of your break?',
+          sec2: 'Who did you spend time with, and what traditions did you follow?',
+          sec3: 'Did anything surprising or funny happen?',
+          sec4: 'What are your main goals or plans now that you’re back?'
+        },
+        starters: {
+          openingInput: ['I’d like to tell you about ', 'Overall, my break was '],
+          sec1Input: ['First, ', 'I spent some time ', 'One of the best parts was '],
+          sec2Input: ['We usually ', 'I caught up with ', 'We got together for '],
+          sec3Input: ['Something unexpected happened: ', 'My favorite moment was ', 'For example, '],
+          sec4Input: ['Now that I’m back, I plan to ', 'This term, I’m going to '],
+          closingInput: ['So, overall, ', 'That’s basically my holiday break.', 'To wrap up, ']
+        },
+        wordBank: {
+          openingInput: ['relaxing', 'unplugged', 'hectic', 'refreshing', 'memorable'],
+          sec1Input: ['road trip', 'hiking', 'reading', 'staycation', 'sightseeing'],
+          sec2Input: ['reunion', 'tradition', 'hosting', 'board games', 'catching up'],
+          sec3Input: ['surprise', 'delay', 'old friend', 'funny', 'weather'],
+          sec4Input: ['routine', 'goals', 'project', 'balance', 'consistency'],
+          closingInput: ['recharged', 'motivated', 'grateful', 'ready', 'refreshed']
+        },
+        keywords: {
+          openingInput: 'e.g., relaxing break / unplugged / quick trip',
+          sec1Input: 'e.g., road trip / mountain cabin / reading books',
+          sec2Input: 'e.g., family reunion / cooking together / board games',
+          sec3Input: 'e.g., flat tire / ran into an old friend / great surprise',
+          sec4Input: 'e.g., finish project / healthier routine / consistency',
+          closingInput: 'e.g., recharged / ready for the new season'
+        },
+        sentences: {
+          openingInput: 'e.g., Overall, my break was much needed and really relaxing.',
+          sec1Input: 'e.g., I spent some time visiting a small town in the mountains.',
+          sec2Input: 'e.g., I caught up with old friends and we got together for dinner.',
+          sec3Input: 'e.g., Something unexpected happened when we got stuck in the rain.',
+          sec4Input: 'e.g., Now that I’m back, I plan to build a healthier routine.',
+          closingInput: 'e.g., So, overall, I feel recharged and ready for what’s next.'
+        }
+      },
+      advanced: {
+        badge: 'Advanced (C1–C2)',
+        supportBadge: 'C1–C2 Support',
+        subtitle: 'Deliver a concise, natural update about your time off and how you’re approaching the new term.',
+        steps: [
+          { num: '1', title: 'Outline key cues', desc: 'Jot down brief cues—avoid scripting full sentences.' },
+          { num: '2', title: 'Deliver', desc: 'Share your story naturally and land your closing clearly.' },
+          { num: '3', title: 'Improvise (Round 3)', desc: 'Hide your notes to refine fluency, intonation, and cohesion.' }
+        ],
+        modeTitle: 'Note-taking strategy:',
+        modeSentencesLabel: 'Full sentences',
+        modeKeywordsLabel: 'Keywords only',
+        modeExplanations: {
+          sentences: '<strong>Full sentences:</strong> Draft exact phrasing if you want to focus on complex structures or new idioms before presenting.',
+          keywords: '<strong>Keywords only:</strong> Keep your notes minimal to practice spontaneous phrasing, natural pacing, and smoother transitions.'
+        },
+        hideNotesHint: 'Refine fluency & natural intonation',
+        phrases: [
+          { title: 'Nuance & reflection', lines: ['“Looking back, I’d say...”', '“It struck me that...”'] },
+          { title: 'Idiomatic phrases', lines: ['“I managed to recharge.”', '“It was a breath of fresh air.”'] },
+          { title: 'Transitioning', lines: ['“On top of that...”', '“That being said...”'] },
+          { title: 'Pacing & focus', lines: ['“If I had to sum it up...”', '“What stood out most was...”'] }
+        ],
+        titles: {
+          opening: 'Frame your holiday update',
+          sec1: '1. Pace & vibe of the break',
+          sec2: '2. Gatherings & traditions',
+          sec3: '3. Unexpected twist or insight',
+          sec4: '4. Mindset & priorities ahead',
+          closing: 'Land your closing takeaway'
+        },
+        questions: {
+          sec1: 'How would you sum up the pace and vibe of your time off?',
+          sec2: 'Which conversations, gatherings, or traditions stood out the most?',
+          sec3: 'What unexpected twist, insight, or memorable moment defined the break?',
+          sec4: 'How has this break shifted your mindset or priorities moving forward?'
+        },
+        starters: {
+          openingInput: ['If I had to sum up my break, ', 'Stepping away from the routine was '],
+          sec1Input: ['I managed to unwind by ', 'What struck me most was '],
+          sec2Input: ['We made a point of ', 'Reconnecting with ', 'In keeping with tradition, '],
+          sec3Input: ['Funniest curveball of the trip: ', 'In hindsight, ', 'A standout moment was '],
+          sec4Input: ['Moving forward, my focus is ', 'That being said, I’m eager to '],
+          closingInput: ['All in all, it was a breath of fresh air.', 'To wrap up, I feel ']
+        },
+        wordBank: {
+          openingInput: ['restorative', 'whirlwind', 'unstructured', 'digital detox', 'bittersweet'],
+          sec1Input: ['unwind', 'spontaneous', 'slow mornings', 'cultural', 'getaway'],
+          sec2Input: ['heartfelt', 'culinary', 'gathering', 'reminiscing', 'hospitable'],
+          sec3Input: ['curveball', 'serendipity', 'insight', 'perspective', 'mishap'],
+          sec4Input: ['boundaries', 'momentum', 'priorities', 'mindset', 'ambitious'],
+          closingInput: ['grounded', 'rejuvenated', 'invigorated', 'centered', 'optimistic']
+        },
+        keywords: {
+          openingInput: 'e.g., whirlwind / restorative / digital detox',
+          sec1Input: 'e.g., slow mornings / cultural exhibits / spontaneous getaway',
+          sec2Input: 'e.g., heartfelt catch-ups / culinary traditions / hosting',
+          sec3Input: 'e.g., missed flight turned adventure / unexpected perspective',
+          sec4Input: 'e.g., work-life boundaries / ambitious goals / fresh momentum',
+          closingInput: 'e.g., grounded / ready to tackle new challenges'
+        },
+        sentences: {
+          openingInput: 'e.g., Stepping away from the routine was surprisingly restorative.',
+          sec1Input: 'e.g., I managed to unwind by balancing quiet mornings with a spontaneous getaway.',
+          sec2Input: 'e.g., We made a point of hosting dinner and reconnecting without screens.',
+          sec3Input: 'e.g., A standout moment was turning a delayed flight into an unexpected adventure.',
+          sec4Input: 'e.g., Moving forward, my focus is maintaining better work-life boundaries.',
+          closingInput: 'e.g., All in all, it was a breath of fresh air and I feel grounded.'
+        }
+      }
+    };
+
+    // State variables
+    let currentLevel = 'basic';
+    let currentMode = 'sentences';
+    let isFocusMode = false;
+
+    const inputIds = [
+      'openingInput',
+      'sec1Input',
+      'sec2Input',
+      'sec3Input',
+      'sec4Input',
+      'closingInput'
+    ];
+
+    // Switch Student Level
+    function setLevel(level) {
+      currentLevel = level;
+      const data = levelData[level];
+
+      // Update level button styling
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.className = 'level-btn px-3.5 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-navy-800 hover:bg-ivory-100 transition';
+      });
+      const activeBtn = document.getElementById(`btn-${level}`);
+      activeBtn.className = 'level-btn px-3.5 py-2 rounded-xl border border-navy-900 bg-navy-900 text-xs font-semibold text-white transition';
+
+      // Update header & badges
+      document.getElementById('headerLevelBadge').textContent = data.badge;
+      document.getElementById('supportBadge').textContent = data.supportBadge;
+      document.getElementById('headerSubtitle').textContent = data.subtitle;
+
+      // Update 3-step guide
+      const stepsGrid = document.getElementById('stepsGrid');
+      stepsGrid.innerHTML = data.steps.map(step => `
+        <div class="bg-navy-800 border border-navy-700 rounded-xl p-3 flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-amberaccent-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${step.num}</span>
+          <div>
+            <p class="text-xs font-bold text-white">${step.title}</p>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">${step.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Update mode labels & hint
+      document.getElementById('modeTitle').textContent = data.modeTitle;
+      document.getElementById('modeSentencesLabel').textContent = data.modeSentencesLabel;
+      document.getElementById('modeKeywordsLabel').textContent = data.modeKeywordsLabel;
+      document.getElementById('hideNotesHint').textContent = data.hideNotesHint;
+
+      // Default to Full sentences for Basic, Keywords for Intermediate/Advanced
+      const targetMode = level === 'basic' ? 'sentences' : 'keywords';
+      const radio = document.querySelector(`input[name="prepMode"][value="${targetMode}"]`);
+      if (radio) radio.checked = true;
+      currentMode = targetMode;
+
+      // Update Helpful Phrases grid
+      const phrasesGrid = document.getElementById('helpfulPhrasesGrid');
+      phrasesGrid.innerHTML = data.phrases.map(group => `
+        <div class="p-2.5 rounded-xl bg-ivory-50 border border-ivory-200">
+          <span class="text-[10px] font-bold uppercase text-amberaccent-600 block mb-0.5">${group.title}</span>
+          ${group.lines.map(line => `<p class="font-medium text-navy-900">${line}</p>`).join('')}
+        </div>
+      `).join('');
+
+      // Update Card Titles
+      document.getElementById('openingTitle').textContent = data.titles.opening;
+      document.getElementById('title-sec1').textContent = data.titles.sec1;
+      document.getElementById('title-sec2').textContent = data.titles.sec2;
+      document.getElementById('title-sec3').textContent = data.titles.sec3;
+      document.getElementById('title-sec4').textContent = data.titles.sec4;
+      document.getElementById('closingTitle').textContent = data.titles.closing;
+
+      // Update Section Questions
+      document.getElementById('question-sec1').textContent = data.questions.sec1;
+      document.getElementById('question-sec2').textContent = data.questions.sec2;
+      document.getElementById('question-sec3').textContent = data.questions.sec3;
+      document.getElementById('question-sec4').textContent = data.questions.sec4;
+
+      // Update Word Banks
+      inputIds.forEach(id => {
+        const wbContainer = document.getElementById(`wordbank-${id}`);
+        if (!wbContainer) return;
+        const words = data.wordBank[id] || [];
+        wbContainer.innerHTML = `<span class="text-[10px] font-bold uppercase tracking-wider text-amberaccent-600 mr-1">Word bank:</span>` +
+          words.map(word => {
+            const safeWord = word.replace(/'/g, "\\'");
+            return `<button type="button" onclick="insertStarter('${id}', '${safeWord} ')" class="px-2 py-0.5 rounded-full bg-amberaccent-50 hover:bg-amberaccent-100 text-amberaccent-600 border border-amberaccent-400/40 text-[11px] font-medium transition">${word}</button>`;
+          }).join('');
+      });
+
+      // Update Clickable Starters
+      inputIds.forEach(id => {
+        const container = document.getElementById(`starters-${id}`);
+        if (!container) return;
+        const isMain = id.startsWith('sec');
+        container.innerHTML = data.starters[id].map(phrase => {
+          const safePhrase = phrase.replace(/'/g, "\\'");
+          const display = phrase.endsWith(' ') ? phrase.trim() + '...' : phrase;
+          const classes = isMain
+            ? 'px-2.5 py-1 rounded-md bg-ivory-100 hover:bg-amberaccent-100 text-navy-900 text-xs font-medium border border-ivory-200 transition'
+            : 'px-3 py-1.5 rounded-lg bg-ivory-100 hover:bg-amberaccent-100 text-navy-900 hover:text-amberaccent-600 text-xs font-medium border border-ivory-200 transition';
+          return `<button type="button" onclick="insertStarter('${id}', '${safePhrase}')" class="${classes}">+ “${display}”</button>`;
+        }).join('');
+      });
+
+      // Refresh placeholders & explanation box
+      setPrepMode(currentMode);
+    }
+
+    // Switch between Keywords Only and Full Sentences
+    function setPrepMode(mode) {
+      currentMode = mode;
+      const placeholders = mode === 'keywords' ? levelData[currentLevel].keywords : levelData[currentLevel].sentences;
+      document.getElementById('modeExplanation').innerHTML = levelData[currentLevel].modeExplanations[mode];
+      inputIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.placeholder = placeholders[id];
+        checkKeywordLength(el);
+      });
+    }
+
+    // Softly warn if user writes long full sentences in Keywords Only mode
+    function checkKeywordLength(textarea) {
+      const warningEl = textarea.parentElement.querySelector('.keyword-warning');
+      if (!warningEl) return;
+
+      if (currentMode === 'keywords') {
+        const wordCount = textarea.value.trim().split(/\s+/).filter(Boolean).length;
+        if (wordCount > 14) {
+          warningEl.classList.remove('hidden');
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      } else {
+        warningEl.classList.add('hidden');
+      }
+    }
+
+    // Insert clickable word bank item or phrase starter into target textarea
+    function insertStarter(targetId, phrase) {
+      if (isFocusMode) {
+        toggleFocusMode();
+      }
+      const textarea = document.getElementById(targetId);
+      if (!textarea) return;
+
+      const currentVal = textarea.value;
+      if (currentVal.trim().length === 0) {
+        textarea.value = phrase;
+      } else {
+        const separator = currentVal.endsWith(' ') || currentVal.endsWith('\n') ? '' : ' ';
+        textarea.value = currentVal + separator + phrase;
+      }
+      textarea.focus();
+      checkKeywordLength(textarea);
+    }
+
+    // Toggle Round 3 Focus Mode
+    function toggleFocusMode() {
+      isFocusMode = !isFocusMode;
+      const btn = document.getElementById('focusModeBtn');
+      const knob = document.getElementById('focusModeKnob');
+      const banner = document.getElementById('focusBanner');
+      const areas = document.querySelectorAll('.notes-area');
+
+      btn.setAttribute('aria-checked', String(isFocusMode));
+
+      if (isFocusMode) {
+        btn.classList.remove('bg-slate-200');
+        btn.classList.add('bg-amberaccent-500');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+        banner.classList.remove('hidden');
+        areas.forEach(area => area.classList.add('focus-blur'));
+      } else {
+        btn.classList.add('bg-slate-200');
+        btn.classList.remove('bg-amberaccent-500');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+        banner.classList.add('hidden');
+        areas.forEach(area => area.classList.remove('focus-blur'));
+      }
+    }
+
+    // Copy Formatted Notes to Clipboard
+    function copyNotes() {
+      const modeLabel = currentMode === 'keywords' ? 'Keywords only' : 'Full sentences';
+      const formatted = [
+        'SPEAKING ACTIVITY: CATCHING UP AFTER THE HOLIDAYS',
+        `Level: ${levelData[currentLevel].badge} | Mode: ${modeLabel}`,
+        '----------------------------------------',
+        `OPENING:\n${document.getElementById('openingInput').value.trim() || '(No notes)'}`,
+        `\n1. HOLIDAY HIGHLIGHTS:\n${document.getElementById('sec1Input').value.trim() || '(No notes)'}`,
+        `\n2. WHO, WHERE & TRADITIONS:\n${document.getElementById('sec2Input').value.trim() || '(No notes)'}`,
+        `\n3. A MEMORABLE MOMENT:\n${document.getElementById('sec3Input').value.trim() || '(No notes)'}`,
+        `\n4. BACK TO ROUTINE & GOALS:\n${document.getElementById('sec4Input').value.trim() || '(No notes)'}`,
+        `\nCLOSING:\n${document.getElementById('closingInput').value.trim() || '(No notes)'}`
+      ].join('\n');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = formatted;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Copied! Preparation notes copied to clipboard.');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Clear all inputs
+    function clearAllNotes() {
+      inputIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = '';
+          checkKeywordLength(el);
+        }
+      });
+      if (isFocusMode) {
+        toggleFocusMode();
+      }
+      showToast('All preparation notes cleared.');
+    }
+
+    // Show Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Initialize default level on load
+    setLevel('basic');
+  </script>
+</body>
+</html>
